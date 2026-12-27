@@ -2,288 +2,167 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>The Rise of Seethawaka — Mobile Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>The Rise of Seethawaka — Chapter One</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111;font-family:system-ui,"Noto Sans Sinhala",sans-serif}
-#game{position:fixed;inset:0}canvas{display:block}
-#top{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;color:#fff;text-shadow:0 2px 5px #000}
-.badge{background:#171b19c9;border:1px solid #d8bd7b66;border-radius:10px;padding:8px 11px;font-size:12px;backdrop-filter:blur(5px)}
-#mission{position:fixed;top:62px;left:10px;max-width:250px;color:#fff;background:#171b19c9;border-left:3px solid #d6b56d;padding:9px 12px;border-radius:5px;font-size:13px;line-height:1.4}
-#mapbox{position:fixed;right:10px;top:62px;width:154px;background:#171b19d9;border:1px solid #d8bd7b88;border-radius:11px;padding:7px;color:#fff;text-align:center;box-shadow:0 4px 16px #0007}
-#maptitle{font-size:11px;color:#e8c77e;margin-bottom:4px;font-weight:700}
-#minimap{width:138px;height:138px;border-radius:7px;display:block;margin:auto}
-#maplegend{font-size:9px;color:#eee;margin-top:4px}
-#location{position:fixed;left:10px;bottom:140px;background:#171b19c9;color:#fff;border-left:3px solid #d6b56d;padding:7px 10px;border-radius:5px;font-size:11px}
-#dialog{display:none;position:fixed;left:50%;bottom:112px;transform:translateX(-50%);width:min(92vw,540px);background:#17130eeF;border:1px solid #d9bd7a;border-radius:12px;color:#fff;padding:13px 15px;box-shadow:0 8px 30px #0009}
-#speaker{font-weight:700;color:#e8c77e;margin-bottom:5px;font-size:13px}#line{font-size:14px;line-height:1.55}
-#dialog button{margin-top:9px;border:0;border-radius:7px;padding:8px 12px;background:#b58a43;color:#fff;font-weight:700}
-#controls{position:fixed;bottom:18px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#stick{width:112px;height:112px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff65;position:relative;pointer-events:auto;touch-action:none}
-#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#e3c27cbb;border:2px solid #fff;left:30px;top:30px}
-#actions{display:flex;gap:9px;pointer-events:auto;align-items:end}
-.action{border:1px solid #fff8;background:#211c17cc;color:white;border-radius:50%;width:57px;height:57px;font-weight:700;font-size:11px;touch-action:manipulation}
-#hint{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10px;color:#fff9;text-shadow:0 1px 4px #000;white-space:nowrap}
-#start{position:fixed;inset:0;background:linear-gradient(#07110bd9,#17130edc),radial-gradient(circle at center,#526344,#0a100c);display:flex;align-items:center;justify-content:center;color:white;text-align:center;padding:25px}
-#card{max-width:430px;background:#171b19ed;border:1px solid #d6b56d;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}
-h1{font-family:Georgia,serif;font-size:27px;color:#e9ca86;margin:0 0 8px}#card p{line-height:1.55;color:#eee;font-size:14px}
-#play{background:#b58a43;color:#fff;border:0;border-radius:9px;padding:13px 25px;font-size:16px;font-weight:700}
-.small{font-size:11px!important;color:#c9c4b8!important}
+:root{--gold:#e5c77b;--panel:rgba(10,17,15,.88);--line:rgba(229,199,123,.55)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101713;color:#fff;font-family:system-ui,"Noto Sans Sinhala",sans-serif}
+#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#24372b,#090e0c);z-index:20;padding:24px;text-align:center}
+.card{max-width:520px;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:25px;box-shadow:0 15px 60px #0009}
+h1{font-family:Georgia,serif;color:var(--gold);font-size:clamp(27px,6vw,42px);margin:0 0 12px}
+#loadmsg{line-height:1.7;color:#e5e8df}
+button{border:1px solid var(--line);background:linear-gradient(#80683b,#49391e);color:white;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px}
+#hud{display:none;position:fixed;inset:0;pointer-events:none}
+#top{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 11px;backdrop-filter:blur(7px);font-size:12px}
+#stats{width:min(220px,58vw)}#hero{font-weight:800;color:var(--gold);font-size:14px}
+.bar{height:7px;background:#364039;border-radius:9px;overflow:hidden;margin:5px 0}.fill{height:100%;width:100%;background:#8dbd72}
+#xpfill{background:#e5c77b}
+#quest{max-width:220px;text-align:right;line-height:1.5}
+#quest b{color:var(--gold)}
+#bottom{position:absolute;left:10px;right:10px;bottom:12px;display:flex;justify-content:space-between;align-items:end}
+#joystick{width:116px;height:116px;border-radius:50%;border:2px solid #ffffff55;background:#10171388;pointer-events:auto;touch-action:none;position:relative}
+#stick{position:absolute;width:48px;height:48px;border-radius:50%;background:#d8c18a99;border:2px solid #fff9;left:32px;top:32px}
+#actions{display:flex;gap:8px;pointer-events:auto;align-items:end}
+.action{width:66px;height:58px;border-radius:14px;background:#17231ddd;border:1px solid var(--line);font-size:11px;padding:5px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:138px;max-width:88%;text-align:center;line-height:1.45}
+#dialog{display:none;position:absolute;left:50%;bottom:145px;transform:translateX(-50%);width:min(92%,520px);pointer-events:auto}
+#dialog p{line-height:1.6;margin:6px 0 12px}
+#map{width:92px;height:92px;border-radius:50%;border:1px solid var(--line);background:#1b2c24;display:block;margin-top:7px}
+#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);background:#101713ee;border:1px solid var(--line);padding:10px 16px;border-radius:12px;display:none;text-align:center}
+@media(max-width:420px){#quest{max-width:155px;font-size:11px}#joystick{width:104px;height:104px}#stick{left:28px;top:28px} .action{width:58px;height:54px}}
 </style>
 </head>
 <body>
 <div id="game"></div>
-<div id="top"><div class="badge">⚔️ සීතාවක රාජධානිය · 16 වන සියවස</div><div class="badge" id="clock">දහවල්</div></div>
-<div id="mission">ප්‍රධාන මෙහෙයුම<br><b>මාලිගාවේ දොරටුව වෙත යන්න</b></div>
-<div id="mapbox"><div id="maptitle">සීතාවක සිතියම</div><canvas id="minimap" width="180" height="180"></canvas><div id="maplegend">● ඔබ සිටින තැන　★ මාලිගාව</div></div>
-<div id="location">📍 ගම්මානය අසල</div>
-<div id="dialog"><div id="speaker">කථකයා</div><div id="line"></div><button id="voice">🔊 හඬ නැවත අසන්න</button> <button id="close">හරි</button></div>
-<div id="controls"><div id="stick"><div id="nub"></div></div><div id="actions"><button class="action" id="talk">කතා</button><button class="action" id="jump">පනින්න</button></div></div>
-<div id="hint">වම් පැත්තේ ජොයිස්ටික් එකෙන් ගමන් කරන්න · දකුණු පැත්තෙන් කැමරාව හරවන්න</div>
-<div id="start"><div id="card"><h1>THE RISE OF SEETHAWAKA</h1><p>ටිකිරි බණ්ඩාරගේ කතාව — සිංහල හඬ සහිත 3D ජංගම ක්‍රීඩා මූලාකෘතිය</p><p class="small">මෙය පරීක්ෂණ Demo එකකි. චරිත, පරිසරය සහ හඬ පද්ධතිය තවදුරටත් දියුණු කරමින් පවතී.</p><button id="play">ක්‍රීඩාව ආරම්භ කරන්න</button></div></div>
+<div id="loading"><div class="card"><h1>THE RISE OF SEETHAWAKA</h1><div id="loadmsg">ඓතිහාසික ලෝකය සූදානම් කරමින්...<br>3D Engine එක සම්බන්ධ වෙමින් පවතී.</div><br><button id="retry" style="display:none">නැවත උත්සාහ කරන්න</button></div></div>
+<div id="hud">
+ <div id="top">
+  <div class="pane" id="stats"><div id="hero">ටිකිරි බණ්ඩාර · Level 1</div><div>ශක්තිය</div><div class="bar"><div class="fill" id="healthfill"></div></div><div>අත්දැකීම් (XP): <span id="xp">0</span>/<span id="nextxp">100</span></div><div class="bar"><div class="fill" id="xpfill" style="width:0%"></div></div><div id="skills">දක්ෂතා: ගමන් 1 · නායකත්වය 1 · දැනුම 1</div></div>
+  <div class="pane" id="quest"><b>පළමු මෙහෙයුම</b><br><span id="questtext">ගම්මානයේ වැඩිහිටියා හමුවන්න.</span><canvas id="map" width="180" height="180"></canvas></div>
+ </div>
+ <div id="hint" class="pane">වම් පැත්තේ joystick එකෙන් ගමන් කරන්න. දකුණු පැත්තේ බොත්තම් භාවිතා කරන්න.</div>
+ <div id="dialog" class="pane"><b id="speaker" style="color:var(--gold)">ගම්මානයේ වැඩිහිටියා</b><p id="dialogtext"></p><button id="dialogok">ඉදිරියට</button></div>
+ <div id="toast"></div>
+ <div id="bottom"><div id="joystick"><div id="stick"></div></div><div id="actions"><button class="action" id="talk">කතා කරන්න</button><button class="action" id="jump">පනින්න</button><button class="action" id="mapbtn">සිතියම</button></div></div>
+</div>
 <script>
-function initGame(){
-const root=document.getElementById('game');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x91b8c4); scene.fog=new THREE.Fog(0x91b8c4,62,190);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,250);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;root.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xdceeff,0x46502c,1.15));
-const sun=new THREE.DirectionalLight(0xffe0a1,1.45);sun.position.set(-28,45,22);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
+(() => {
+const loading=document.getElementById('loading'),loadmsg=document.getElementById('loadmsg'),retry=document.getElementById('retry');
+let sources=[
+ 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+ 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+ 'https://unpkg.com/three@0.128.0/build/three.min.js'
+];
+function loadThree(i=0){if(window.THREE)return start();if(i>=sources.length){loadmsg.textContent='3D Engine එක load වුණේ නැහැ. Internet සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.';retry.style.display='inline-block';return}
+ let s=document.createElement('script');s.src=sources[i];s.onload=()=>window.THREE?start():loadThree(i+1);s.onerror=()=>loadThree(i+1);document.head.appendChild(s)}
+retry.onclick=()=>{retry.style.display='none';loadmsg.textContent='3D Engine එක නැවත සම්බන්ධ කරමින්...';loadThree()};
+function start(){
+try{
+const THREE=window.THREE,root=document.getElementById('game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb6a0);scene.fog=new THREE.Fog(0x9bb6a0,48,155);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,300);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xdcebdc,0x4a4935,1.25));
+const sun=new THREE.DirectionalLight(0xffe2ad,1.35);sun.position.set(-35,55,28);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
 const mat=(c,r=.9)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x71834c));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-// Layered distant green ridges and mountain silhouettes
-for(let i=0;i<18;i++){
- let ridge=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),mat([0x496b48,0x58774c,0x718452][i%3]));
- ridge.scale.set(12+Math.random()*18,5+Math.random()*9,8+Math.random()*13);
- ridge.position.set((Math.random()-.5)*175,-.8,(Math.random()-.5)*175);
- scene.add(ridge);
-}
-// winding ochre village road, built from connected curved segments
-function ribbon(points,width,color,y=.035){
- const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],y,p[1])));
- const verts=[],idx=[],steps=100;
- for(let i=0;i<=steps;i++){const t=i/steps,p=curve.getPoint(t),tan=curve.getTangent(t),side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
-  verts.push(p.x+side.x*width/2,y,p.z+side.z*width/2,p.x-side.x*width/2,y,p.z-side.z*width/2);
-  if(i<steps){let k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}
- }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();
- const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color,roughness:1,side:THREE.DoubleSide}));m.receiveShadow=true;scene.add(m);
-}
-ribbon([[0,18],[1,8],[-2,-3],[1,-15],[4,-27],[0,-39],[-1,-52],[0,-66]],5.5,0x9a805b,.045);
-ribbon([[2,-9],[12,-15],[20,-22],[27,-32]],2.2,0x9a805b,.05);
-ribbon([[-2,-28],[-13,-32],[-23,-39],[-28,-50]],2.0,0x9a805b,.05);
-// Shallow river with sandy banks to the eastern side
-const riverMat=new THREE.MeshStandardMaterial({color:0x4d9caa,roughness:.23,metalness:.08,transparent:true,opacity:.88});
-ribbon([[38,22],[32,10],[36,-3],[29,-15],[34,-29],[27,-43],[32,-60],[25,-78]],5.5,0x4d9caa,.065);
-// grassy clearings and small flower patches
-for(let i=0;i<95;i++){
- const x=(Math.random()-.5)*125,z=(Math.random()-.5)*125;
- if(Math.abs(x)<8&&z<15&&z>-75)continue;
- const patch=mesh(scene,new THREE.CircleGeometry(.5+Math.random()*1.8,10),mat(i%3?0x82945a:0x9b9a5a),x,.025,z);
- patch.rotation.x=-Math.PI/2;patch.scale.y=.5;
-}
-// scattered rocks
-for(let i=0;i<42;i++){
- const rock=mesh(scene,new THREE.DodecahedronGeometry(.5+Math.random()*.8,0),mat(0x77796b), (Math.random()-.5)*110,.25,(Math.random()-.5)*110);
- rock.scale.y=.55;rock.rotation.set(Math.random(),Math.random(),Math.random());
-}
-// trees
-function tree(x,z,s=1){const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.28*s,2.4*s,7),mat(0x60452c));trunk.position.set(x,1.2*s,z);trunk.castShadow=true;scene.add(trunk);
-for(let j=0;j<3;j++){let crown=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),mat([0x315b35,0x3d6b3b,0x527842][j]));crown.scale.set((1.2-j*.12)*s,(.9+j*.12)*s,(1.1-j*.1)*s);crown.position.set(x,(2.4+j*.48)*s,z);crown.castShadow=true;scene.add(crown)}}
-for(let i=0;i<145;i++){let x=(Math.random()-.5)*145,z=(Math.random()-.5)*145;if(Math.abs(x)<8&&z<18&&z>-72)continue;if(x>22&&x<40)continue;tree(x,z,.55+Math.random()*1.15)}
-// coconut palms with tall curved-looking trunks and broad fronds
-function palm(x,z,s=1){
- const trunk=mesh(scene,new THREE.CylinderGeometry(.13*s,.22*s,5*s,9),mat(0x765333),x,2.5*s,z);trunk.rotation.z=.08;
- for(let k=0;k<8;k++){let leaf=mesh(scene,new THREE.ConeGeometry(.18*s,3.3*s,7),mat(k%2?0x32653a:0x477c43),x+Math.cos(k*Math.PI/4)*1.05*s,5*s,z+Math.sin(k*Math.PI/4)*1.05*s);leaf.rotation.z=Math.PI/2;leaf.rotation.y=k*Math.PI/4;leaf.scale.y=.65}
- ell(scene,mat(0x4b6934),x,5*s,z,.55*s,.38*s,.55*s);
-}
-for(let i=0;i<20;i++)palm((Math.random()-.5)*110,(Math.random()-.5)*110,.7+Math.random()*.6);
-// village huts
-function hut(x,z){const plaster=mat(0xc5aa7b),wood=mat(0x65442c);
-const wall=mesh(scene,new THREE.BoxGeometry(5,2.5,4),plaster,x,1.25,z);
-const roof=mesh(scene,new THREE.ConeGeometry(3.8,2.1,4),mat(0x65442c),x,3.55,z);roof.rotation.y=Math.PI/4;
-mesh(scene,new THREE.BoxGeometry(1,1.75,.09),wood,x,.88,z+2.05);
-for(let s of [-1,1]){mesh(scene,new THREE.BoxGeometry(.55,.55,.08),mat(0x493d2b),x+s*1.55,1.55,z+2.06);
- mesh(scene,new THREE.BoxGeometry(.08,.65,.1),gold,x+s*1.55,1.55,z+2.11)}
-// front verandah and support posts
-mesh(scene,new THREE.BoxGeometry(5.7,.16,1.15),wood,x,.42,z+2.55);
-for(let s of [-1,1])mesh(scene,new THREE.CylinderGeometry(.07,.09,1.8,8),wood,x+s*2.35,1.25,z+2.65);
-for(let i=0;i<5;i++){mesh(scene,new THREE.BoxGeometry(.12,.75,.12),wood,x-2.5+i*1.25,.45,z+3.35)}
-}
-[[-13,-8],[-22,-20],[14,-13],[23,-28],[-17,-42],[17,-48]].forEach(p=>hut(...p));
-// palace wall and gate at end of path
-const wallmat=mat(0xb9a17a),dark=mat(0x513522);
-for(let x of [-13,13]){let w=new THREE.Mesh(new THREE.BoxGeometry(3,8,3),wallmat);w.position.set(x,4,-66);w.castShadow=true;scene.add(w)}
-let lintel=new THREE.Mesh(new THREE.BoxGeometry(23,2,3),wallmat);lintel.position.set(0,7,-66);lintel.castShadow=true;scene.add(lintel);
-for(let x=-10;x<=10;x+=4){let post=new THREE.Mesh(new THREE.BoxGeometry(.55,5.8,.6),dark);post.position.set(x,2.9,-66);scene.add(post)}
-let banner=new THREE.Mesh(new THREE.BoxGeometry(2.5,3,.12),mat(0x8a2c22));banner.position.set(0,9,-66);scene.add(banner);
-// Rice paddies, bunds and village fences
-for(let i=0;i<4;i++){
- const field=mesh(scene,new THREE.BoxGeometry(9,.12,6),mat(0x789c58),-27+i*7,.04,-8-i*8);
- const water=mesh(scene,new THREE.BoxGeometry(8.6,.025,5.6),new THREE.MeshStandardMaterial({color:0x789e91,roughness:.25,metalness:.05}),-27+i*7,.11,-8-i*8);
- for(let j=0;j<9;j++){const sprout=mesh(scene,new THREE.ConeGeometry(.12,.65,5),mat(0x557b39),-30+i*7+j*.8,.42,-8-i*8);sprout.rotation.z=.12}
-}
-for(let x=-27;x<=-13;x+=1.5){const post=mesh(scene,new THREE.CylinderGeometry(.07,.08,1.05,7),mat(0x68492c),x,.52,-4);post.rotation.z=.04}
-for(let z=-4;z>=-19;z-=1.5){mesh(scene,new THREE.CylinderGeometry(.07,.08,1.05,7),mat(0x68492c),-27,.52,z)}
-// palace courtyard, stone paving, lanterns and flags
-const courtyard=mesh(scene,new THREE.BoxGeometry(25,.18,14),mat(0x9d927b),0,.08,-57);
-for(let i=-10;i<=10;i+=2)for(let z=-62;z<=-52;z+=2){const tile=mesh(scene,new THREE.BoxGeometry(1.85,.035,1.85),mat((i+z)%4?0xb4a78e:0x988d76),i,.19,z)}
-for(let x of [-11,11]){const pole=mesh(scene,new THREE.CylinderGeometry(.055,.07,5,8),mat(0x65442c),x,2.5,-58);const flag=mesh(scene,new THREE.PlaneGeometry(1.2,.8),mat(0x8a2924),x-.55,4.2,-58);flag.rotation.y=.15}
-// Tikiri Bandara — detailed, smooth, stylised historical royal character
-const player=new THREE.Group(); scene.add(player);
-const skin=mat(0x986746,.82), skinLight=mat(0xb77e58,.78), tunic=mat(0x7d2020,.88),
-      tunicDark=mat(0x4d1718), gold=mat(0xc9a24e,.48), goldLight=mat(0xe2c77b,.4),
-      ivory=mat(0xd7c7a1), trousers=mat(0x574331), leather=mat(0x49301f),
-      hair=mat(0x211914), eye=mat(0x17120f), white=mat(0xe8ddc8);
-function mesh(parent,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function ell(parent,m,x,y,z,sx,sy,sz){const o=mesh(parent,new THREE.SphereGeometry(1,20,14),m,x,y,z);o.scale.set(sx,sy,sz);return o}
-function limb(parent,a,b,r1,r2,m){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const o=mesh(parent,new THREE.CylinderGeometry(r2,r1,d.length(),12),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
-// lower body and layered royal cloth
-ell(player,trousers,0,1.02,0,.43,.48,.29);
-const wrap=mesh(player,new THREE.CylinderGeometry(.48,.53,.68,24,1,true),ivory,0,.88,0);wrap.material.side=THREE.DoubleSide;
-ell(player,tunic,0,1.78,0,.48,.65,.29);
-const chestPanel=mesh(player,new THREE.BoxGeometry(.38,.78,.025),tunicDark,0,1.78,.294);
-chestPanel.rotation.z=-.06;
-// diagonal gold sash and embroidered edging
-const sash=mesh(player,new THREE.BoxGeometry(.13,1.08,.035),gold, -.11,1.85,.32);sash.rotation.z=-.42;
-for(let y of [1.42,1.48,2.13,2.2]){const band=mesh(player,new THREE.TorusGeometry(.46,.035,8,28),gold,0,y,0);band.scale.set(1,.65,.7)}
-// waist belt, central clasp and hanging fabric panels
-mesh(player,new THREE.CylinderGeometry(.49,.49,.12,24),leather,0,1.38,0);
-mesh(player,new THREE.BoxGeometry(.2,.2,.07),goldLight,0,1.38,.43);
-for(let i=-1;i<=1;i++){const panel=mesh(player,new THREE.BoxGeometry(.22,.58,.055),i===0?tunic:tunicDark,i*.22,.99,.29);panel.rotation.z=i*.1;
- for(let k=0;k<3;k++)mesh(player,new THREE.SphereGeometry(.025,8,6),gold,i*.22,.82+k*.13,.326)}
-// neck and head
-mesh(player,new THREE.CylinderGeometry(.13,.16,.24,14),skin,0,2.39,0);
-ell(player,skin,0,2.72,.015,.285,.39,.255);
-ell(player,skinLight,0,2.57,.22,.16,.12,.095); // lower face
+const grass=mat(0x536b43),darkGrass=mat(0x3d5739),wood=mat(0x60452c),roof=mat(0x78452e),stone=mat(0x77796b),gold=mat(0xc7a34f),skin=mat(0x9a6847),cloth=mat(0x7b2e27),blue=mat(0x253d42),black=mat(0x252321),leaf=mat(0x315a37),leaf2=mat(0x527442);
+function box(parent,x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,x,y,z,rt,rb,h,m,n=10){let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function sphere(parent,x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.SphereGeometry(1,12,10),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
+let ground=new THREE.Mesh(new THREE.PlaneGeometry(240,240,1,1),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+// gentle distant hills
+for(let i=0;i<18;i++){let a=i/18*Math.PI*2,r=82+Math.random()*20;let h=9+Math.random()*13;let hill=sphere(scene,Math.cos(a)*r,h*.18,Math.sin(a)*r,18+Math.random()*12,h,15+Math.random()*10,darkGrass);hill.castShadow=false}
+// winding village path
+let pts=[new THREE.Vector3(-65,.01,16),new THREE.Vector3(-42,.01,12),new THREE.Vector3(-25,.01,18),new THREE.Vector3(-7,.01,8),new THREE.Vector3(8,.01,5),new THREE.Vector3(28,.01,-3),new THREE.Vector3(55,.01,-10)];
+let curve=new THREE.CatmullRomCurve3(pts);let path=new THREE.Mesh(new THREE.TubeGeometry(curve,100,2.4,8,false),mat(0x9b8968));path.position.y=.02;scene.add(path);
+// stream and banks
+let stream=box(scene,12,-.01,-30,95,.12,4.5,mat(0x477e89));stream.rotation.y=-.12;
+for(let i=0;i<34;i++){let x=-70+Math.random()*140,z=-65+Math.random()*130;if(Math.abs(z+30)<5&&x> -45&&x<55)continue;
+ let trunk=cyl(scene,x,1.5,z,.22,.34,3,wood,7);let crown=sphere(scene,x,3.6,z,1.6,2.2,1.5,i%2?leaf:leaf2);crown.castShadow=true}
+function hut(x,z,scale=1){
+let g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);scene.add(g);
+box(g,0,1.2,0,5,2.4,4,mat(0x9b8059));box(g,0,1.15,2.03,1.1,1.8,.08,wood);
+let r=new THREE.Mesh(new THREE.ConeGeometry(3.8,2.1,4),roof);r.position.set(0,3.2,0);r.rotation.y=Math.PI/4;r.castShadow=true;g.add(r);
+box(g,0,.15,0,5.5,.25,4.5,wood);return g}
+hut(-23,7,1.15);hut(-34,18,.9);hut(-12,25,.85);hut(25,7,1.1);hut(39,-2,.9);hut(50,-17,.8);
+// palace/administrative hall
+let hall=new THREE.Group();hall.position.set(2,0,34);scene.add(hall);
+box(hall,0,1.5,0,18,3,12,mat(0x9a896b));box(hall,0,3.1,0,20,.35,14,gold);
+for(let x=-7;x<=7;x+=3.5)cyl(hall,x,2.8,6, .22,.3,5,mat(0xe0d2ad),10);
+let hr=new THREE.Mesh(new THREE.ConeGeometry(12,4,4),roof);hr.position.set(0,5,0);hr.rotation.y=Math.PI/4;hall.add(hr);
+// character: detailed stylized young noble, layered costume, face, headwrap, jewelry
+const player=new THREE.Group();scene.add(player);
+const body=new THREE.Group();player.add(body);
+const tunic=mat(0x8d3428),trim=mat(0xd1ae61),pants=mat(0x4b3d31),hair=mat(0x211b17);
+cyl(body,0,1.1,0,.48,.55,1.05,tunic,12); // torso
+box(body,0,.66,0,.88,.18,.56,trim);
+cyl(body,0,.25,0,.36,.43,.55,pants,10);
+let head=sphere(body,0,2.05,0,.38,.48,.34,skin);
+sphere(body,0,2.39,-.02,.38,.18,.36,hair); // hair cap
 // ears
-for(let s of [-1,1])ell(player,skinLight,s*.285,2.72,0,.07,.11,.065);
-// hair swept back and moustache
-ell(player,hair,0,2.98,-.025,.29,.19,.27);
-ell(player,hair,-.22,2.78,-.04,.11,.23,.19);ell(player,hair,.22,2.78,-.04,.11,.23,.19);
-ell(player,hair,-.085,2.62,.245,.09,.035,.035);ell(player,hair,.085,2.62,.245,.09,.035,.035);
-// eyes, brows, nose, moustache and mouth
-for(let s of [-1,1]){
- ell(player,white,s*.105,2.77,.238,.055,.035,.018);
- ell(player,eye,s*.105,2.77,.255,.021,.027,.012);
- ell(player,hair,s*.105,2.83,.245,.07,.018,.025);
- ell(player,hair,s*.055,2.55,.29,.075,.035,.035);
+sphere(body,-.39,2.05,0,.09,.13,.09,skin);sphere(body,.39,2.05,0,.09,.13,.09,skin);
+// eyes and brows on front (-z)
+for(let x of [-.14,.14]){sphere(body,x,2.12,-.303,.045,.035,.025,black);box(body,x,2.21,-.31,.11,.035,.035,hair)}
+// nose and moustache
+sphere(body,0,2.02,-.35,.055,.1,.07,skin);
+sphere(body,-.09,1.94,-.34,.12,.045,.05,hair);sphere(body,.09,1.94,-.34,.12,.045,.05,hair);
+// wrapped royal headcloth and gold band
+cyl(body,0,2.42,0,.42,.42,.18,mat(0x8b3026),12);cyl(body,0,2.49,0,.43,.43,.07,trim,12);
+sphere(body,.12,2.57,.03,.16,.11,.18,mat(0x9c793e));
+// shoulder cloth
+let sash=box(body,-.25,1.45,-.05,.22,.9,.65,blue);sash.rotation.z=-.38;
+let necklace=new THREE.Mesh(new THREE.TorusGeometry(.29,.035,6,20),gold);necklace.position.set(0,1.85,-.05);necklace.rotation.x=Math.PI/2;body.add(necklace);
+// arms and articulated legs
+let limbs=[];
+function limb(x,y,z,len,m,upper=true){let pivot=new THREE.Group();pivot.position.set(x,y,z);body.add(pivot);let mesh=cyl(pivot,0,-len/2,0,upper?.14:.11,upper?.16:.12,len,m,8);limbs.push(pivot);return pivot}
+let armL=limb(-.52,1.68,0,.72,skin),armR=limb(.52,1.68,0,.72,skin);
+let legL=limb(-.22,.55,0,.75,pants),legR=limb(.22,.55,0,.75,pants);
+for(let [x,p] of [[-.22,legL],[.22,legR]]){box(p,0,-.43,-.1,.32,.16,.52,black)}
+// belt and decorative side scabbard (non-functional visual prop)
+box(body,.42,1.0,-.02,.13,.75,.14,wood).rotation.z=-.22;box(body,.42,1.25,-.1,.2,.12,.2,trim);
+// village elder NPC
+const elder=new THREE.Group();elder.position.set(-21,0,1);scene.add(elder);
+cyl(elder,0,1,0,.42,.48,1.8,mat(0x6c7350),10);sphere(elder,0,2.05,0,.34,.42,.32,skin);cyl(elder,0,2.35,0,.37,.37,.14,mat(0xddd0a4),10);
+for(let x of [-.12,.12])sphere(elder,x,2.12,-.29,.035,.03,.02,black);
+// mission marker
+let marker=new THREE.Group();marker.position.set(-21,0,1);scene.add(marker);
+let ring=new THREE.Mesh(new THREE.TorusGeometry(1.1,.09,8,28),gold);ring.rotation.x=Math.PI/2;ring.position.y=.08;marker.add(ring);
+let beam=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,3,8),new THREE.MeshBasicMaterial({color:0xffd66f,transparent:true,opacity:.45}));beam.position.y=2;marker.add(beam);
+let xp=0,level=1,skills={travel:1,lead:1,knowledge:1},health=100,mission=0,dialogOpen=false;
+const xpEl=document.getElementById('xp'),nextEl=document.getElementById('nextxp'),xpfill=document.getElementById('xpfill'),heroEl=document.getElementById('hero'),skillEl=document.getElementById('skills');
+function updateStats(){xpEl.textContent=xp;nextEl.textContent=level*100;xpfill.style.width=(xp/(level*100)*100)+'%';heroEl.textContent='ටිකිරි බණ්ඩාර · Level '+level;skillEl.textContent=`දක්ෂතා: ගමන් ${skills.travel} · නායකත්වය ${skills.lead} · දැනුම ${skills.knowledge}`;document.getElementById('healthfill').style.width=health+'%'}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2400)}
+function gain(n){xp+=n;while(xp>=level*100){xp-=level*100;level++;health=100;toast('Level Up! දැන් Level '+level+' 🎉')}updateStats()}
+function showDialog(s,t){dialogOpen=true;document.getElementById('speaker').textContent=s;document.getElementById('dialogtext').textContent=t;document.getElementById('dialog').style.display='block'}
+document.getElementById('dialogok').onclick=()=>{document.getElementById('dialog').style.display='none';dialogOpen=false;if(mission===0){mission=1;gain(50);skills.knowledge++;document.getElementById('questtext').textContent='මාර්ගයේ ඇති පැරණි මුරපොළ වෙත යන්න.';toast('මෙහෙයුම සම්පූර්ණයි · +50 XP')}else if(mission===1.5){mission=2;gain(70);skills.travel++;document.getElementById('questtext').textContent='ගමට ආපසු ගොස් වැඩිහිටියාට වාර්තා කරන්න.';toast('මුරපොළ සොයාගත්තා · +70 XP')}else if(mission===2){mission=3;gain(50);skills.lead++;document.getElementById('questtext').textContent='පළමු පරිච්ඡේදය සම්පූර්ණයි. ලෝකය ගවේෂණය කරන්න.';toast('පළමු පරිච්ඡේදය සම්පූර්ණයි!')}else{gain(30);toast('ඔබේ ගමන දිගටම කරගෙන යන්න.')}updateStats()};
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+let joy={x:0,y:0,active:false};const joyEl=document.getElementById('joystick'),stick=document.getElementById('stick');
+function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=34,d=Math.hypot(dx,dy);if(d>max){dx*=max/d;dy*=max/d}joy.x=dx/max;joy.y=dy/max;stick.style.transform=`translate(${dx}px,${dy}px)`}
+joyEl.addEventListener('pointerdown',e=>{joy.active=true;joyEl.setPointerCapture(e.pointerId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(joy.active)joyMove(e)});function joyEnd(){joy.active=false;joy.x=joy.y=0;stick.style.transform='translate(0,0)'}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+let jump=0;document.getElementById('jump').onclick=()=>{if(jump<=0)jump=.45};
+document.getElementById('talk').onclick=()=>{let d=player.position.distanceTo(elder.position);if(d<5){if(mission===0)showDialog('ගම්මානයේ වැඩිහිටියා','ටිකිරි බණ්ඩාර, අපේ ගමට ආරක්ෂාව සහ දැනුම දෙකම අවශ්‍යයි. පළමුව පැරණි මුරපොළ ගැන සොයා බලන්න.');else if(mission===1)showDialog('ගම්මානයේ වැඩිහිටියා','මුරපොළ වෙත ගොස් අවට මාර්ගය හොඳින් නිරීක්ෂණය කරන්න.');else showDialog('ගම්මානයේ වැඩිහිටියා','ඔබ ඉගෙන ගන්නා සෑම දෙයක්ම ගමේ යහපතට යොදවන්න.')}else toast('කතා කිරීමට වැඩිහිටියාට තව ළං වෙන්න.')};
+document.getElementById('mapbtn').onclick=()=>{let c=document.getElementById('map');c.style.width=c.style.width==='150px'?'92px':'150px';c.style.height=c.style.height==='150px'?'92px':'150px'};
+const mapctx=document.getElementById('map').getContext('2d');
+function drawMap(){let c=document.getElementById('map'),w=c.width;mapctx.clearRect(0,0,w,w);mapctx.fillStyle='#253d2d';mapctx.fillRect(0,0,w,w);mapctx.strokeStyle='#a9946c';mapctx.lineWidth=5;mapctx.beginPath();mapctx.moveTo(0,100);mapctx.quadraticCurveTo(70,80,180,100);mapctx.stroke();mapctx.fillStyle='#528795';mapctx.fillRect(0,128,180,7);mapctx.fillStyle='#e4c36c';mapctx.beginPath();mapctx.arc(90+(player.position.x/100)*75,90+(player.position.z/100)*75,6,0,Math.PI*2);mapctx.fill();mapctx.fillStyle='#fff';mapctx.fillRect(90,25,4,4)}
+let last=performance.now(),camYaw=0,camPitch=.22;
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.4){renderer.domElement.setPointerCapture(e.pointerId);renderer.userData.drag={x:e.clientX,y:e.clientY}}});
+renderer.domElement.addEventListener('pointermove',e=>{let d=renderer.userData.drag;if(d){camYaw-=(e.clientX-d.x)*.006;camPitch=Math.max(-.05,Math.min(.7,camPitch+(e.clientY-d.y)*.003));d.x=e.clientX;d.y=e.clientY}});
+renderer.domElement.addEventListener('pointerup',()=>renderer.userData.drag=null);renderer.domElement.addEventListener('pointercancel',()=>renderer.userData.drag=null);
+function animate(now){requestAnimationFrame(animate);let dt=Math.min((now-last)/1000,.04);last=now;
+if(!dialogOpen){let f=-(joy.y||((keys.w||keys.arrowup)?1:0)-((keys.s||keys.arrowdown)?1:0));let side=joy.x||((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0);let moving=Math.abs(f)+Math.abs(side)>.08;let angle=camYaw;let dx=(side*Math.cos(angle)+f*Math.sin(angle)),dz=(f*Math.cos(angle)-side*Math.sin(angle));let speed=7.2*(1+skills.travel*.025);player.position.x+=dx*speed*dt;player.position.z+=dz*speed*dt;player.position.x=THREE.MathUtils.clamp(player.position.x,-72,72);player.position.z=THREE.MathUtils.clamp(player.position.z,-68,65);if(moving){player.rotation.y=Math.atan2(dx,dz);let swing=Math.sin(now*.012)*.55;armL.rotation.x=swing;armR.rotation.x=-swing;legL.rotation.x=-swing;legR.rotation.x=swing}else{armL.rotation.x=armR.rotation.x=legL.rotation.x=legR.rotation.x=0}
+if(jump>0){jump-=dt;body.position.y=Math.sin((.45-jump)/.45*Math.PI)*1.25}else body.position.y=0;
 }
-ell(player,skinLight,0,2.69,.267,.045,.09,.045);
-ell(player,hair,0,2.49,.25,.09,.025,.035);
-// royal headwrap with jewel and plume
-ell(player,tunic,0,3.03,0,.31,.12,.29);
-const crownBand=mesh(player,new THREE.TorusGeometry(.27,.045,8,24),gold,0,3.05,0);crownBand.scale.set(1,1,.95);
-ell(player,goldLight,0,3.16,.02,.16,.12,.15);
-ell(player,mat(0x8b2924),0,3.19,.15,.065,.07,.035);
-const plume=mesh(player,new THREE.ConeGeometry(.075,.48,10),mat(0x31563a),.12,3.48,-.02);plume.rotation.z=-.25;
-// shoulders, upper arms, forearms, cuffs and hands
-const arms=[];
-for(let s of [-1,1]){
- ell(player,gold,s*.48,2.12,0,.19,.17,.2);
- const arm=new THREE.Group();player.add(arm);arm.position.set(s*.48,2.08,0);
- limb(arm,[0,0,0],[s*.09,-.43,.015],.115,.095,tunic);
- ell(arm,skin,s*.09,-.48,.02,.105,.11,.105);
- limb(arm,[s*.09,-.48,.02],[s*.12,-.83,.09],.09,.075,skin);
- const cuff=mesh(arm,new THREE.CylinderGeometry(.105,.105,.09,12),gold,s*.12,-.78,.09);cuff.rotation.z=-s*.08;
- ell(arm,skinLight,s*.12,-.91,.12,.085,.11,.07);
- arms.push(arm);
-}
-// legs, cloth folds and sandals
-const legs=[];
-for(let s of [-1,1]){
- const leg=new THREE.Group();player.add(leg);leg.position.set(s*.2,.72,0);
- limb(leg,[0,0,0],[s*.015,-.43,.01],.19,.14,trousers);
- ell(leg,trousers,s*.015,-.45,.01,.15,.17,.16);
- limb(leg,[s*.015,-.45,.01],[s*.025,-.76,.05],.13,.095,skin);
- ell(leg,leather,s*.025,-.81,.12,.15,.075,.24);
- const ankle=mesh(leg,new THREE.TorusGeometry(.12,.025,7,16),gold,s*.025,-.72,.02);ankle.rotation.x=Math.PI/2;
- legs.push(leg);
-}
-// ornate sword in a side scabbard (decorative, non-functional)
-const scabbard=new THREE.Group();player.add(scabbard);scabbard.position.set(.52,1.12,.02);scabbard.rotation.z=-.2;
-mesh(scabbard,new THREE.CylinderGeometry(.045,.055,.86,10),leather,0,0,0);
-mesh(scabbard,new THREE.CylinderGeometry(.055,.055,.09,10),gold,0,.38,0);
-mesh(scabbard,new THREE.CylinderGeometry(.06,.06,.08,10),gold,0,-.39,0);
-const hilt=mesh(scabbard,new THREE.BoxGeometry(.08,.28,.08),gold,0,.55,0);hilt.rotation.z=-.25;
-// small necklace and royal medallion
-const necklace=mesh(player,new THREE.TorusGeometry(.19,.018,6,24),gold,0,2.23,.22);necklace.scale.set(1,.7,1);
-ell(player,goldLight,0,2.08,.31,.07,.09,.035);
-player.position.set(0,0,3);
-// camera
-let yaw=0,pitch=.16,moveX=0,moveY=0,walking=0,missionDone=false;
-function cameraUpdate(){let target=new THREE.Vector3(player.position.x,2.0,player.position.z);let dist=7.5;camera.position.set(target.x+Math.sin(yaw)*dist, target.y+2.1+pitch*5,target.z+Math.cos(yaw)*dist);camera.lookAt(target)}
-cameraUpdate();
-// Draw stylised map with roads, river, village and palace marker
-const mapCanvas=document.getElementById('minimap'),mctx=mapCanvas.getContext('2d');
-function drawMap(){
- const c=mctx;c.clearRect(0,0,180,180);c.fillStyle='#627b4b';c.fillRect(0,0,180,180);
- // forest texture
- for(let i=0;i<90;i++){let x=(i*47)%180,y=(i*71)%180;c.fillStyle=i%2?'#4c6b43':'#718653';c.beginPath();c.arc(x,y,2+(i%4),0,Math.PI*2);c.fill()}
- // river
- c.strokeStyle='#69aeb4';c.lineWidth=9;c.beginPath();c.moveTo(148,0);c.lineTo(137,35);c.lineTo(146,70);c.lineTo(132,105);c.lineTo(143,145);c.lineTo(130,180);c.stroke();
- // road
- c.strokeStyle='#bda47a';c.lineWidth=7;c.beginPath();c.moveTo(90,168);c.lineTo(91,140);c.lineTo(85,115);c.lineTo(91,90);c.lineTo(89,63);c.lineTo(90,24);c.stroke();
- c.strokeStyle='#ddc99c';c.lineWidth=2;c.stroke();
- // village huts
- c.fillStyle='#d8b77a';[[62,103],[42,126],[115,118],[118,145],[55,65]].forEach(p=>{c.fillRect(p[0]-3,p[1]-3,6,6)});
- // palace
- c.fillStyle='#e6c16b';c.fillRect(75,10,30,13);c.fillStyle='#fff0b4';c.font='10px sans-serif';c.fillText('★',85,9);
- // player position mapped from world coords
- const px=Math.max(5,Math.min(175,90+player.position.x*1.0));
- const py=Math.max(5,Math.min(175,168+player.position.z*1.8));
- c.fillStyle='#ff493d';c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();c.strokeStyle='white';c.lineWidth=1.5;c.stroke();
-}
-function getPlace(){if(player.position.z<-50)return 'මාලිගා පරිශ්‍රය';if(player.position.x>20)return 'ගඟ අසල';if(player.position.x<-12&&player.position.z>-25)return 'වී කෙත අසල';if(player.position.z>-5)return 'සීතාවක ගම්මානය';return 'ගම්මානයට යන මාවත'}
-setInterval(()=>{drawMap();document.getElementById('location').textContent='📍 '+getPlace()},250);
-// joystick
-const stick=document.getElementById('stick'),nub=document.getElementById('nub');let active=false;
-stick.addEventListener('pointerdown',e=>{active=true;stick.setPointerCapture(e.pointerId);joy(e)});
-stick.addEventListener('pointermove',e=>{if(active)joy(e)});
-function joy(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max;dy=dy/len*max}nub.style.left=(30+dx)+'px';nub.style.top=(30+dy)+'px';moveX=dx/max;moveY=dy/max}
-function release(){active=false;moveX=moveY=0;nub.style.left='30px';nub.style.top='30px'}
-stick.addEventListener('pointerup',release);stick.addEventListener('pointercancel',release);
-// drag right side to rotate camera
-let drag=false,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{if(e.clientX>innerWidth*.42){drag=true;lastX=e.clientX;lastY=e.clientY}});
-renderer.domElement.addEventListener('pointermove',e=>{if(drag){yaw-=(e.clientX-lastX)*.006;pitch=Math.max(-.15,Math.min(.55,pitch+(e.clientY-lastY)*.002));lastX=e.clientX;lastY=e.clientY}});
-renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domElement.addEventListener('pointercancel',()=>drag=false);
-document.getElementById('jump').onclick=()=>{player.position.y=.7;setTimeout(()=>player.position.y=0,380)};
-const lines=[{who:'කථකයා',text:'සීතාවක රාජධානියට ඔබව සාදරයෙන් පිළිගනිමු. අද ඔබ ටිකිරි බණ්ඩාර කුමරුගේ ගමන ආරම්භ කරනවා.'},{who:'මාලිගාවේ ආරක්ෂකයා',text:'කුමරුනි, රජතුමා ඔබ එනතුරු බලා සිටිනවා. කරුණාකර මාලිගාවේ දොරටුව වෙත පැමිණෙන්න.'}];let current=0;
-function speak(){if(!('speechSynthesis'in window)){alert('මෙම browser එකේ Text-to-Speech පහසුකම නැහැ.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(lines[current].text);u.lang='si-LK';u.rate=.88;u.pitch=.95;let voices=speechSynthesis.getVoices();let v=voices.find(v=>v.lang.toLowerCase().startsWith('si'));if(v)u.voice=v;speechSynthesis.speak(u)}
-function showDialog(i){current=i;document.getElementById('speaker').textContent=lines[i].who;document.getElementById('line').textContent=lines[i].text;document.getElementById('dialog').style.display='block';speak()}
-document.getElementById('talk').onclick=()=>showDialog(1);document.getElementById('voice').onclick=speak;document.getElementById('close').onclick=()=>document.getElementById('dialog').style.display='none';
-document.getElementById('play').onclick=()=>{document.getElementById('start').style.display='none';showDialog(0)};
-function animate(){requestAnimationFrame(animate);let forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));let right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));let dir=forward.multiplyScalar(-moveY).add(right.multiplyScalar(moveX));if(dir.length()>0.05){dir.normalize();player.position.addScaledVector(dir,.105);player.rotation.y=Math.atan2(dir.x,dir.z);walking+=.16;arms.forEach((a,i)=>{a.rotation.x=Math.sin(walking+(i*Math.PI))*.28});legs.forEach((l,i)=>{l.rotation.x=Math.sin(walking+(i*Math.PI))*.32})}
-cameraUpdate();if(!missionDone&&player.position.z<-58){missionDone=true;document.getElementById('mission').innerHTML='මෙහෙයුම සම්පූර්ණයි<br><b>මාලිගාවේ දොරටුවට පැමිණියා!</b>';showDialog(1)}
-renderer.render(scene,camera)}
-animate();
+let target=new THREE.Vector3(player.position.x,2.1,player.position.z),dist=10;camera.position.set(target.x+Math.sin(camYaw)*dist*Math.cos(camPitch),target.y+4+Math.sin(camPitch)*dist,target.z+Math.cos(camYaw)*dist*Math.cos(camPitch));camera.lookAt(target);
+marker.rotation.y+=dt*.7;marker.position.y=Math.sin(now*.002)*.15;
+if(mission===0&&player.position.distanceTo(elder.position)<5){document.getElementById('hint').textContent='වැඩිහිටියා ළඟයි — “කතා කරන්න” ඔබන්න.'}else if(mission===1&&player.position.distanceTo(new THREE.Vector3(30,0,-25))<6){mission=1.5;showDialog('පැරණි මුරපොළ','මෙම ස්ථානයෙන් ගම්මානයට යන මාර්ගය පෙනෙනවා. ඔබ අවට භූමිය ගැන වැදගත් දැනුමක් ලබාගත්තා.')}else if(mission===2&&player.position.distanceTo(elder.position)<5){document.getElementById('hint').textContent='වැඩිහිටියාට වාර්තා කරන්න — “කතා කරන්න” ඔබන්න.'}
+drawMap();renderer.render(scene,camera);requestAnimationFrame(animate)}
+camera.position.set(0,7,13);camera.lookAt(0,1,0);updateStats();document.getElementById('hud').style.display='block';loading.style.display='none';requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+}catch(e){loadmsg.textContent='Game එක ආරම්භ කිරීමේ දෝෂයක්: '+e.message;retry.style.display='inline-block'}
 }
-function showLoadError(){
- const start=document.getElementById('start');
- start.innerHTML='<div id="card"><h1>Game එක Load වුණේ නැහැ</h1><p>Three.js 3D engine එක Internet එකෙන් load වුණේ නැහැ. Internet ON කරලා Chrome එකෙන් නැවත උත්සාහ කරන්න. මේ file එක offline විදිහට තනිවම 3D engine එක load කරන්නේ නැහැ.</p><button id="retry">නැවත උත්සාහ කරන්න</button></div>';
- document.getElementById('retry').onclick=loadThree;
-}
-function loadThree(){
- const start=document.getElementById('start');
- start.innerHTML='<div id="card"><h1>Loading...</h1><p>3D world එක සූදානම් කරමින්...</p></div>';
- if(window.THREE){boot();return}
- const sources=[
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://unpkg.com/three@0.128.0/build/three.min.js',
-  'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
- ];
- let i=0;
- function next(){
-  if(i>=sources.length){showLoadError();return}
-  const s=document.createElement('script');s.src=sources[i++];s.onload=boot;s.onerror=next;document.head.appendChild(s);
- }
- next();
-}
-function boot(){
- try{initGame();document.getElementById('start').style.display='flex'}
- catch(e){console.error(e);showLoadError()}
-}
-document.addEventListener('DOMContentLoaded',loadThree);
+loadThree();
+})();
 </script>
 </body></html>
